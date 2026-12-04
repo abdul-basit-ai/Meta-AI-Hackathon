@@ -1,159 +1,64 @@
-# European AI Championship 2026
+# European AI Championship · Paris 2026
 
-This repository contains our work from the **European AI Championship 2026**, a 24 hour AI hackathon held in Paris on 21–22 November 2026.
+**Three experiments in AI security and privacy**  
+Team **J’ai Deux Passion** · 24-hour hackathon · 21–22 November 2026
 
-The competition was organised by researchers from **CISPA**, **Fraunhofer AISEC**, and **SprintML**, with a focus on building secure, private, robust, interpretable, and trustworthy machine learning systems.
+> **Problem.** Can we locate an invisible watermark inside a photo, tell which language-model endpoints share an identity, and make a classifier behave more like a model that never saw certain images?
+>
+> **Answer.** We built a segmentation pipeline for three watermark methods, an offline scorer that groups language-model endpoints by their replies, and an adaptive unlearning method for a pretrained vision transformer. Each track keeps its own code, scoring evidence, and reproduction notes.
 
-Participants tackled three technical challenges covering image watermark localisation, language model identification, and machine unlearning.
+[Watermark localisation](#watermark-localisation) · [Model equality](#model-equality) · [Machine unlearning](#machine-unlearning) · [Replay](#replay-the-work)
 
-## Task 1: Image Watermark Localisation
+```mermaid
+flowchart LR
+    W["Image + known watermark message"] --> WM["Method-specific segmentation"] --> WO["128 × 128 mask"]
+    E["Saved replies across five prompts"] --> EM["Bigram comparison + clustering"] --> EO["Family and model labels"]
+    U["Original ViT + images to forget"] --> UM["Clean and occluded teacher predictions"] --> UO["Updated classifier checkpoint"]
+    classDef watermark fill:#e0f2fe,stroke:#0369a1,color:#082f49
+    classDef equality fill:#fff3d4,stroke:#a16207,color:#422006
+    classDef unlearning fill:#ede9fe,stroke:#6d28d9,color:#2e1065
+    class W,WM,WO watermark
+    class E,EM,EO equality
+    class U,UM,UO unlearning
+```
 
-**Objective:** Identify which regions of an image contain an embedded digital watermark.
+| Track | Recorded result | Where to check |
+| --- | --- | --- |
+| Watermark localisation | **0.619 mIoU** on the team's 102-image holdout. The holdout also informed final model selection. | [Experiment history](watermark_localisation/README.md#results) |
+| Model equality | **0.05** on the contest public split. The saved CSV assigns 33 endpoints to five predicted families and seven model groups. | [Submission receipt](model_equality/RESULTS/submission_attempt.json) · [Predictions](model_equality/RESULTS/final_predictions.csv) |
+| Machine unlearning | **0.1766** on the contest public split for submission **3905**. The published record includes a matching checkpoint digest from an A100 rerun. | [Verification record](unlearning/docs/verification_3905.json) · [Technical report](unlearning/docs/architecture_3905.pdf) |
 
-Digital watermarks are hidden signals embedded into images to establish their origin, authenticity, or ownership. Unlike visible logos, these watermarks can be difficult to detect by simply looking at an image.
+The scores come from different tasks and evaluation sets. Official held-out standings are outside the evidence recorded here.
 
-The challenge was to develop a system capable of detecting and precisely locating watermarked regions, even when only part of an image contains a watermark.
+## Watermark localisation
 
-### Challenge Details
+Each 512 × 512 photo comes with its watermark method and embedded message. The system predicts a binary 128 × 128 mask, with each cell representing a 4 × 4 region. The final configuration uses a dense decoder for **Pixel Seal**, an ensemble of dense decoders for **TrustMark**, and a learned pixel classifier for **StegaStamp**. The task guide traces the progression from the average-mask baseline through the final configuration. [Task guide](watermark_localisation/README.md) · [Candidate selection](watermark_localisation/scripts/step4_tune_and_predict.py) · [Metric implementation](watermark_localisation/wmloc/metric.py)
 
-- **Input:** Images with a resolution of 512 × 512 pixels.
-- **Output:** A binary segmentation mask of size 128 × 128.
-- **Granularity:** Each predicted cell represents a 4 × 4 pixel region.
-- **Classification:** Assign 1 if at least 50% of a cell is watermarked, otherwise 0.
-- **Watermarking methods:** PixelSeal, TrustMark, and StegaStamp.
+The organisers supplied 510 labelled training images and 1,020 test images. The reported **0.619** uses 34 training images held out from fitting per watermark method. Those images also informed the final candidate choice, so the score describes internal development performance. An earlier submission recorded **0.5122** on the public split. [Scores and holdout design](watermark_localisation/README.md#results)
 
-The dataset contained **1,530 images**, equally distributed across the three watermarking methods:
+## Model equality
 
-- **Training:** 510 images, with ground truth masks, watermarking methods, and embedded messages.
-- **Testing:** 1,020 images, with watermarking methods and embedded messages but no ground truth masks.
+The pipeline compares saved replies from 33 endpoints across a shared five-prompt panel. It measures differences between character bigram distributions, clusters endpoints into five candidate families, then groups likely identical models within each family. The offline runner recreates the submitted 33-row CSV from the frozen responses and configuration. [Data snapshot](model_equality/DATA/README.md) · [Method and assumptions](model_equality/RESULTS/report.md) · [Offline validation](model_equality/RESULTS/cleanup_validation.json)
 
-### Evaluation
+The frozen model-identity scorer recorded **0.721 MCC** on **36 labelled reference pairs**. All labelled references came from one family, so that comparison leaves the five-family rule unvalidated. The **0.05** above is the separate public contest result for the full submission. [Reference validation](model_equality/METHOD/results/bigram/validation.json) · [Public receipt](model_equality/RESULTS/submission_attempt.json)
 
-Performance was measured using **mean Intersection over Union (mIoU)**, comparing predicted watermark regions against the actual watermarked areas.
+## Machine unlearning
 
-IoU was calculated separately for watermarked and clean regions, averaged per image, and then averaged across the evaluation dataset.
+The task asks a 100-class ViT-B/16 to behave more like a reference model trained without **3,500 designated images** while preserving classification quality. The implementation uses clean and partially occluded views to build image-specific teacher targets, then refits the classifier to those targets. The team selected checkpoint **3905** for final testing. Its committed verification record documents exact CPU patch recovery and an A100 fit producing the same SHA-256 digest. [Adaptive fit](unlearning/adaptive.py) · [Architecture and controls](unlearning/docs/architecture_3905.pdf) · [Verification record](unlearning/docs/verification_3905.json)
 
-**Goal:** Accurately identify watermarked pixels while minimising false positives and missed watermark regions.
+## Replay the work
 
-## Task 2: Model Equality Testing
+**Model equality** runs offline from the committed response snapshot. From the repository root, with Python 3.10+ and NumPy installed, use a fresh output directory.
 
-**Objective:** Determine whether different language model API endpoints are running the same underlying AI model.
+```sh
+cd model_equality
+python -B RESULTS/run.py --output-dir RESULTS/reproduced
+```
 
-Two AI services can produce very similar responses without necessarily using identical models. Conversely, the same model can produce different outputs because of changes to its system prompt, watermark, or text generation strategy.
+[Environment and output details](model_equality/README.md)
 
-The challenge was to identify the underlying models using only the text returned by their API endpoints.
+**Unlearning** can restore the exact scored weights on CPU using the original organiser checkpoint and the Zstandard CLI. Training uses the organiser checkpoint, the forget images, and the task's CUDA environment. [Recovery and training commands](unlearning/README.md)
 
-### Challenge Details
+**Watermark localisation** uses the organiser dataset and starter kit. The task guide maps the training, candidate selection, and JURECA batch entry points. [Pipeline and cluster setup](watermark_localisation/README.md#running-it-on-jureca)
 
-Participants received access to **33 language model endpoints** and had to solve two related problems:
-
-1. **Model family identification:** Determine which endpoints share the same base model.
-2. **Model identity verification:** Determine which endpoints run the same model, accounting for differences in deployment configuration.
-
-Changes to the base model, quantisation, or LoRA adapters were considered different model identities. Changes to system prompts, watermarks, or decoding strategies did not change model identity.
-
-The challenge required designing informative prompts, analysing response patterns, and identifying subtle behavioural differences between models.
-
-### Constraints
-
-- Maximum of 100 responses per endpoint during the competition.
-- Maximum of 1,024 input tokens per prompt.
-- Maximum of 256 generated tokens per response.
-- Up to 4 concurrent API requests.
-- No access to model weights or internal configurations.
-
-### Evaluation
-
-Submissions were evaluated using the **Matthews Correlation Coefficient (MCC)** across 528 endpoint pairs.
-
-The final score was weighted as follows:
-
-- **10%:** Correct identification of model families.
-- **90%:** Correct identification of model identities within families.
-
-**Submission:** A CSV file assigning a family and model identifier to each endpoint.
-
-**Goal:** Develop an accurate and query efficient method for identifying AI models using only black box API access.
-
-## Task 3: Machine Unlearning
-
-**Objective:** Remove the influence of specific training images from an existing neural network without significantly damaging its overall performance.
-
-Machine learning models can memorise information from their training data. This creates challenges when particular data must be removed, for example because of privacy requirements, copyright concerns, or data deletion requests.
-
-Rather than retraining an entire model from scratch, machine unlearning aims to modify an existing model so that it behaves as though certain training examples had never been included.
-
-### Challenge Details
-
-Participants received:
-
-- **Model:** A pretrained Vision Transformer (ViT B/16).
-- **Dataset:** A custom image classification dataset containing 100 classes.
-- **Forget set:** 3,500 training images that the model must forget.
-- **Available information:** Original model weights and forget images without labels.
-
-The task was to modify the original model so that its behaviour on the forget set resembles a reference model trained from scratch without those images.
-
-Simply causing the model to misclassify forgotten images was not sufficient. Successful unlearning required matching the reference model's prediction distributions and loss statistics, including on altered versions of the forgotten images.
-
-### Constraints
-
-- No additional labelled training data was provided.
-- The original model architecture had to remain unchanged.
-- The submitted weights had to match the original architecture exactly.
-- Submitted parameters had to be float32.
-- Maximum model file size was 450 MB.
-
-### Evaluation
-
-The final score combined two components:
-
-**1. Forget Quality**
-
-Measured how closely the submitted model matched the reference model on forgotten images and hidden transformations of those images.
-
-It considered:
-
-- Similarity of cross entropy loss distributions.
-- Similarity of predicted class probability distributions using KL divergence.
-
-**2. Retain Quality**
-
-Measured how effectively the modified model preserved its original capabilities.
-
-It considered:
-
-- Classification accuracy on unseen control images.
-- Similarity to the original model's prediction distributions.
-
-The overall score was calculated as:
-
-**Final Score = Forget Score × Retain Score**
-
-An additional requirement imposed a minimum of **70% classification accuracy** on a hidden validation dataset. Models falling below this threshold received a score of zero.
-
-**Submission:** A PyTorch state dictionary containing the modified model weights.
-
-**Goal:** Achieve effective forgetting while maintaining the original model's generalisation and classification performance.
-
-## Competition Infrastructure
-
-Participants were provided access to GPU computing resources through the **Jülich Supercomputing Centre (JSC)**.
-
-The available compute nodes included:
-
-- 4 NVIDIA A100 GPUs per node, each with 40 GB of memory.
-- Dual AMD EPYC 7742 processors.
-- 512 GB of system memory.
-
-Solutions were evaluated through competition leaderboards, with public scores available during the event and hidden evaluation data used for final rankings.
-
-## Resources
-
-- [SprintML Hackathon Repository](https://huggingface.co/datasets/SprintML/hackathon)
-- [Machine Unlearning Dataset](https://huggingface.co/datasets/SprintML/unlearning)
-- [Towards Unbounded Machine Unlearning (NeurIPS 2023)](https://arxiv.org/abs/2302.09880)
-
----
-
-**European AI Championship Paris 2026** | 21–22 November 2026
+[Event programme](https://luma.com/iwlbokns) · [Organiser task materials](https://huggingface.co/datasets/SprintML/hackathon) · [Unlearning dataset](https://huggingface.co/datasets/SprintML/unlearning) · [Unlearning background paper](https://arxiv.org/abs/2302.09880)
