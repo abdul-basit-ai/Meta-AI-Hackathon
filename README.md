@@ -1,64 +1,57 @@
 # European AI Championship · Paris 2026
 
-**Three experiments in AI security and privacy**  
-Team **J’ai Deux Passion** · 24-hour hackathon · 21–22 November 2026
+**Three AI security experiments in 24 hours**  
+Team **J’ai Deux Passion** · 21–22 November 2026
 
-> **Problem.** Can we locate an invisible watermark inside a photo, tell which language-model endpoints share an identity, and make a classifier behave more like a model that never saw certain images?
->
-> **Answer.** We built a segmentation pipeline for three watermark methods, an offline scorer that groups language-model endpoints by their replies, and an adaptive unlearning method for a pretrained vision transformer. Each track keeps its own code, scoring evidence, and reproduction notes.
+Where in a photo is a hidden watermark? Which language-model endpoints appear to run the same model? Can a classifier behave as though it never saw a particular set of images? We took on all three challenges in Paris. This repository brings together our approaches, results, and ways to reproduce them.
 
-[Watermark localisation](#watermark-localisation) · [Model equality](#model-equality) · [Machine unlearning](#machine-unlearning) · [Replay](#replay-the-work)
+[Watermark localisation](#watermark-localisation) · [Model equality](#model-equality) · [Machine unlearning](#machine-unlearning) · [Reproduce the work](#reproduce-the-work)
 
-```mermaid
-flowchart LR
-    W["Image + known watermark message"] --> WM["Method-specific segmentation"] --> WO["128 × 128 mask"]
-    E["Saved replies across five prompts"] --> EM["Bigram comparison + clustering"] --> EO["Family and model labels"]
-    U["Original ViT + images to forget"] --> UM["Clean and occluded teacher predictions"] --> UO["Updated classifier checkpoint"]
-    classDef watermark fill:#e0f2fe,stroke:#0369a1,color:#082f49
-    classDef equality fill:#fff3d4,stroke:#a16207,color:#422006
-    classDef unlearning fill:#ede9fe,stroke:#6d28d9,color:#2e1065
-    class W,WM,WO watermark
-    class E,EM,EO equality
-    class U,UM,UO unlearning
-```
+## At a glance
 
-| Track | Recorded result | Where to check |
+| Challenge | What we built | Recorded result |
 | --- | --- | --- |
-| Watermark localisation | **0.619 mIoU** on the team's 102-image holdout. The holdout also informed final model selection. | [Experiment history](watermark_localisation/README.md#results) |
-| Model equality | **0.05** on the contest public split. The saved CSV assigns 33 endpoints to five predicted families and seven model groups. | [Submission receipt](model_equality/RESULTS/submission_attempt.json) · [Predictions](model_equality/RESULTS/final_predictions.csv) |
-| Machine unlearning | **0.1766** on the contest public split for submission **3905**. The published record includes a matching checkpoint digest from an A100 rerun. | [Verification record](unlearning/docs/verification_3905.json) · [Technical report](unlearning/docs/architecture_3905.pdf) |
-
-The scores come from different tasks and evaluation sets. Official held-out standings are outside the evidence recorded here.
+| [Watermark localisation](#watermark-localisation) | A segmentation system that picks a separate model for each watermark method | **0.619 mean IoU** on our 102-image development holdout |
+| [Model equality](#model-equality) | An offline scorer that groups endpoints by patterns in their replies | **0.05** on the public split. The submitted CSV covers **33 endpoints**. |
+| [Machine unlearning](#machine-unlearning) | An adaptive classifier refit for a ViT-B/16 with 3,500 images to forget | **0.1766** on the public split for submission **3905** |
 
 ## Watermark localisation
 
-Each 512 × 512 photo comes with its watermark method and embedded message. The system predicts a binary 128 × 128 mask, with each cell representing a 4 × 4 region. The final configuration uses a dense decoder for **Pixel Seal**, an ensemble of dense decoders for **TrustMark**, and a learned pixel classifier for **StegaStamp**. The task guide traces the progression from the average-mask baseline through the final configuration. [Task guide](watermark_localisation/README.md) · [Candidate selection](watermark_localisation/scripts/step4_tune_and_predict.py) · [Metric implementation](watermark_localisation/wmloc/metric.py)
+The challenge supplied a photo, its watermark method, and the embedded message. We had to mark which parts of the photo contained the watermark on a **128 × 128 grid**. We chose a dense decoder for **Pixel Seal**, an ensemble for **TrustMark**, and a pixel classifier for **StegaStamp**. [Track guide](watermark_localisation/README.md)
 
-The organisers supplied 510 labelled training images and 1,020 test images. The reported **0.619** uses 34 training images held out from fitting per watermark method. Those images also informed the final candidate choice, so the score describes internal development performance. An earlier submission recorded **0.5122** on the public split. [Scores and holdout design](watermark_localisation/README.md#results)
+![Watermark development holdout mean IoU rises from approximately 0.30 for the average-mask baseline to 0.619 for the final candidate mix.](docs/figures/watermark-holdout.svg)
+
+**Selected development runs.** We held back 34 images per watermark method from fitting and used them to choose the final candidates. An earlier submission scored **0.5122** on the public split. [Experiment log and holdout design](watermark_localisation/README.md#results)
 
 ## Model equality
 
-The pipeline compares saved replies from 33 endpoints across a shared five-prompt panel. It measures differences between character bigram distributions, clusters endpoints into five candidate families, then groups likely identical models within each family. The offline runner recreates the submitted 33-row CSV from the frozen responses and configuration. [Data snapshot](model_equality/DATA/README.md) · [Method and assumptions](model_equality/RESULTS/report.md) · [Offline validation](model_equality/RESULTS/cleanup_validation.json)
+We compared saved replies to the same **five prompts**. Character bigrams gave us a way to measure how similarly endpoints answered. We grouped endpoints into candidate families, then looked for likely instances of the same model within each family. [Method report](model_equality/RESULTS/report.md)
 
-The frozen model-identity scorer recorded **0.721 MCC** on **36 labelled reference pairs**. All labelled references came from one family, so that comparison leaves the five-family rule unvalidated. The **0.05** above is the separate public contest result for the full submission. [Reference validation](model_equality/METHOD/results/bigram/validation.json) · [Public receipt](model_equality/RESULTS/submission_attempt.json)
+![The five predicted families contain 22, 6, 3, 1, and 1 endpoints. Family B contains three predicted model groups, and each other family contains one.](docs/figures/model-equality-groups.svg)
+
+**What the submitted CSV predicted.** The 33 endpoints were assigned to five families and seven model groups. The labelled references came from one family and yielded **0.721 MCC** on **36 model-identity pairs**. The public contest score for the full submission was **0.05**. [Submitted predictions](model_equality/RESULTS/final_predictions.csv) · [Reference validation](model_equality/METHOD/results/bigram/validation.json) · [Public receipt](model_equality/RESULTS/submission_attempt.json)
 
 ## Machine unlearning
 
-The task asks a 100-class ViT-B/16 to behave more like a reference model trained without **3,500 designated images** while preserving classification quality. The implementation uses clean and partially occluded views to build image-specific teacher targets, then refits the classifier to those targets. The team selected checkpoint **3905** for final testing. Its committed verification record documents exact CPU patch recovery and an A100 fit producing the same SHA-256 digest. [Adaptive fit](unlearning/adaptive.py) · [Architecture and controls](unlearning/docs/architecture_3905.pdf) · [Verification record](unlearning/docs/verification_3905.json)
+The goal was to bring a 100-class vision transformer closer to a reference model trained without **3,500 designated images**, while preserving classification quality. We refit the classifier using image-specific teacher targets built from clean and partially occluded views. [Track guide](unlearning/README.md)
 
-## Replay the work
+![CPU patch recovery and a fresh A100 rerun both reproduced the published SHA-256 digest for unlearning checkpoint 3905.](docs/figures/unlearning-verification.svg)
 
-**Model equality** runs offline from the committed response snapshot. From the repository root, with Python 3.10+ and NumPy installed, use a fresh output directory.
+**Checkpoint 3905.** CPU recovery and the A100 rerun produced the same SHA-256 digest. The reference replay matched all top-1 predictions across five views of the 3,500 images. [Verification record](unlearning/docs/verification_3905.json) · [Architecture and controls report (PDF)](unlearning/docs/architecture_3905.pdf)
+
+## Reproduce the work
+
+| Track | Where to start |
+| --- | --- |
+| Watermark localisation | Follow the [training and selection guide](watermark_localisation/README.md#running-it-on-jureca) with the organiser dataset and starter kit. |
+| Model equality | Run the [offline predictor](model_equality/README.md#reproduce-predictions-offline) with Python 3.10+ and NumPy. It uses the committed response snapshot and writes predictions to a fresh output directory. |
+| Machine unlearning | Use the [CPU recovery steps](unlearning/README.md#recover-the-exact-scored-weights-on-cpu) to restore the scored checkpoint. The same guide documents an [A100 training rerun](unlearning/README.md#reproduce-training-on-jureca). |
+
+To replay model equality from the repository root:
 
 ```sh
 cd model_equality
 python -B RESULTS/run.py --output-dir RESULTS/reproduced
 ```
-
-[Environment and output details](model_equality/README.md)
-
-**Unlearning** can restore the exact scored weights on CPU using the original organiser checkpoint and the Zstandard CLI. Training uses the organiser checkpoint, the forget images, and the task's CUDA environment. [Recovery and training commands](unlearning/README.md)
-
-**Watermark localisation** uses the organiser dataset and starter kit. The task guide maps the training, candidate selection, and JURECA batch entry points. [Pipeline and cluster setup](watermark_localisation/README.md#running-it-on-jureca)
 
 [Event programme](https://luma.com/iwlbokns) · [Organiser task materials](https://huggingface.co/datasets/SprintML/hackathon) · [Unlearning dataset](https://huggingface.co/datasets/SprintML/unlearning) · [Unlearning background paper](https://arxiv.org/abs/2302.09880)
