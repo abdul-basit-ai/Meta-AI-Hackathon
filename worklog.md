@@ -10,6 +10,8 @@ Refresh the public hackathon README with a clearer project story and figures gro
 - Reuse published evidence and label evaluation settings and predicted groups accurately.
 - Maintain one worklog at the repository root and add no code comments.
 
+- Add the user-supplied 0.20 model-equality test-set result to the README.
+
 ## Owners
 
 - Codex owns the README, figures, publication, and verification.
@@ -20,10 +22,14 @@ Refresh the public hackathon README with a clearer project story and figures gro
 - [x] Revise and publish the root README with the visuals.
 - [x] Verify the published README, figures, and source links on main.
 
+- [ ] Publish and verify the model-equality test-set result in the README.
+
 ## Decisions
 
 - The repository contains result records and a technical PDF, with no tracked standalone images or videos. Create compact figures from the recorded evidence and link the existing PDF from the unlearning section.
 - Keep internal holdout scores, public contest scores, and checkpoint verification distinct so the visuals do not imply comparable scores across tracks.
+
+- Label 0.20 as team-reported because the repository receipt covers the public split, whose recorded score is 0.05. Keep the receipt and its score in the detailed results.
 
 ## State
 
