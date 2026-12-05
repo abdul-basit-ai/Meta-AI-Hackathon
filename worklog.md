@@ -18,7 +18,7 @@ Refresh the public hackathon README with a clearer project story and figures gro
 
 - [x] Create and verify visuals from the recorded results.
 - [x] Revise and publish the root README with the visuals.
-- [ ] Verify the published README, figures, and source links on main.
+- [x] Verify the published README, figures, and source links on main.
 
 ## Decisions
 
@@ -27,4 +27,4 @@ Refresh the public hackathon README with a clearer project story and figures gro
 
 ## State
 
-The root and track READMEs, GitHub tree, recent history, and key result records were inspected. Created three source-backed SVGs and published them with the updated README. Branch read-back and source-link checks are pending.
+The root and track READMEs, GitHub tree, recent history, and key result records were inspected. Created three source-backed SVGs and published them with the updated README. Verified the three SVG files, README contents, and 23 internal references, including section anchors and the architecture report.
