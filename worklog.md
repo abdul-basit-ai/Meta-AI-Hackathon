@@ -1,0 +1,30 @@
+# Worklog
+
+## Goal
+
+Refresh the public hackathon README with a clearer project story and figures grounded in the repository.
+
+## Current instructions
+
+- Check the tracked files and available history for existing media across all three tracks.
+- Reuse published evidence and label evaluation settings and predicted groups accurately.
+- Maintain one worklog at the repository root and add no code comments.
+
+## Owners
+
+- Codex owns the README, figures, publication, and verification.
+
+## Unfinished work
+
+- [ ] Create and verify visuals from the recorded results.
+- [ ] Revise and publish the root README with the visuals.
+- [ ] Verify the published README, figures, and source links on main.
+
+## Decisions
+
+- The repository contains result records and a technical PDF, with no tracked standalone images or videos. Create compact figures from the recorded evidence and link the existing PDF from the unlearning section.
+- Keep internal holdout scores, public contest scores, and checkpoint verification distinct so the visuals do not imply comparable scores across tracks.
+
+## State
+
+The root and track READMEs, GitHub tree, recent history, and key result records were inspected. Figure and README edits are underway.
