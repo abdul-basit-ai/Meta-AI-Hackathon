@@ -12,7 +12,7 @@ Where in a photo is a hidden watermark? Which language-model endpoints appear to
 | Challenge | What we built | Recorded result |
 | --- | --- | --- |
 | [Watermark localisation](#watermark-localisation) | A segmentation system that picks a separate model for each watermark method | **0.619 mean IoU** on our 102-image development holdout |
-| [Model equality](#model-equality) | An offline scorer that groups endpoints by patterns in their replies | **0.05** on the public split. The submitted CSV covers **33 endpoints**. |
+| [Model equality](#model-equality) | An offline scorer that groups endpoints by patterns in their replies | **0.20** on the test set (team-reported). The submitted CSV covers **33 endpoints**. |
 | [Machine unlearning](#machine-unlearning) | An adaptive classifier refit for a ViT-B/16 with 3,500 images to forget | **0.1766** on the public split for submission **3905** |
 
 ## Watermark localisation
@@ -29,7 +29,7 @@ We compared saved replies to the same **five prompts**. Character bigrams gave u
 
 ![The five predicted families contain 22, 6, 3, 1, and 1 endpoints. Family B contains three predicted model groups, and each other family contains one.](docs/figures/model-equality-groups.svg)
 
-**What the submitted CSV predicted.** The 33 endpoints were assigned to five families and seven model groups. The labelled references came from one family and yielded **0.721 MCC** on **36 model-identity pairs**. The public contest score for the full submission was **0.05**. [Submitted predictions](model_equality/RESULTS/final_predictions.csv) · [Reference validation](model_equality/METHOD/results/bigram/validation.json) · [Public receipt](model_equality/RESULTS/submission_attempt.json)
+**What the submitted CSV predicted.** The 33 endpoints were assigned to five families and seven model groups. The labelled references came from one family and yielded **0.721 MCC** on **36 model-identity pairs**. The team reports **0.20** on the test set. The archived submission receipt records **0.05** on the public split. [Submitted predictions](model_equality/RESULTS/final_predictions.csv) · [Reference validation](model_equality/METHOD/results/bigram/validation.json) · [Public receipt](model_equality/RESULTS/submission_attempt.json)
 
 ## Machine unlearning
 
