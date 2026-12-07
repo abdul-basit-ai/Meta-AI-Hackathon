@@ -22,10 +22,10 @@ Team **J’ai Deux Passion** · 21–22 November 2026
 ## Experiment architecture
 
 <p align="center">
-  <img src="docs/figures/experiment-overview.png" width="1200" alt="Illustrated overview of three AI security experiments: a photo and hidden message become a watermark mask, replies from 33 endpoints are compared and clustered into predicted identities, and clean and occluded views of 3,500 forget images guide a classifier refit.">
+  <img src="docs/figures/experiment-architecture.svg" width="1200" alt="Minimal three-column diagram showing the inputs, methods and outputs of watermark localisation, model equality, and machine unlearning.">
 </p>
 
-<p align="center"><sub><b>Fig. 1.</b> Three experiments, from input evidence to the submitted artifact. The illustrations are schematic.</sub></p>
+<p align="center"><sub><b>Fig. 1.</b> Inputs, methods, and outputs across the three experiments.</sub></p>
 
 <details>
 <summary>Methods behind the figure</summary>
