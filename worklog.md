@@ -15,6 +15,8 @@ Refresh the public hackathon README with a clearer project story and figures gro
 - Match the centered AI-Bio-Hackathon README opening while keeping the main content left-aligned.
 - Follow the remote-sensing README order with motivation, problem and approach before detailed results. Reuse the existing result SVG paths and omit video media.
 
+- Redesign Figure 1 as an illustrated overview inspired by the supplied Mo slide 4 and simplify its presentation and caption.
+
 ## Owners
 
 - Codex owns the README, figures, publication, and verification for this repository.
@@ -31,6 +33,9 @@ Refresh the public hackathon README with a clearer project story and figures gro
 - [x] Refresh the README narrative, result figures, and reproduction steps.
 - [x] Validate the source references, result values, figure structure, and figure labels.
 
+- [ ] Generate and inspect the illustrated three-track overview.
+- [ ] Publish and verify the replacement figure and README formatting.
+
 ## Decisions
 
 - The repository contains result records and a technical PDF, with no tracked standalone images or videos. Create compact figures from the recorded evidence and link the existing PDF from the unlearning section.
@@ -41,6 +46,8 @@ Refresh the public hackathon README with a clearer project story and figures gro
 - Center the title, event details, and quick navigation using the same GitHub Markdown alignment as AI-Bio-Hackathon.
 
 - Add one cross-track architecture diagram. Use the three existing assets to show experiment progress, prediction groups, and the unlearning pipeline with checkpoint verification. Use source-labelled badges and captions to preserve context.
+
+- Use spacious illustrated scenes for watermark localisation, endpoint identity, and classifier refitting. Keep the methods and key counts tied to the existing repository evidence, and label the overview as schematic.
 
 ## State
 
