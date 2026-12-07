@@ -39,7 +39,7 @@ Refresh the public hackathon README with a clearer project story and figures gro
 - [x] Publish and verify the replacement figure and README formatting.
 
 - [x] Render and inspect the minimal vector overview.
-- [ ] Publish and verify the replacement figure and caption.
+- [x] Publish and verify the replacement figure and caption.
 
 ## Decisions
 
@@ -70,4 +70,4 @@ The README refresh adds a cross-track architecture diagram, updates the three ex
 
 Generated and inspected the 1672 × 941 illustrated overview. Labels cover the correct mask dimensions, endpoint count, forget-image count, and methods. The diagram is labelled schematic, and the shortened caption has expandable method sources. Published and verified on main. The new image blob, full-resolution embedding, shortened caption, method-source links, and other README paths passed read-back checks.
 
-Rendered the 1200 × 620 SVG in Cairo and visually checked labels, spacing, arrows, and technical symbols. The figure uses a white background, thin separators, and one blue accent. Publication is underway.
+Rendered the 1200 × 620 SVG in Cairo and visually checked labels, spacing, arrows, and technical symbols. The figure uses a white background, thin separators, and one blue accent. Published and verified on main. The README now embeds the minimal SVG with a shortened caption. The rendering session is stopped.
