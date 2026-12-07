@@ -26,7 +26,7 @@ Refresh the public hackathon README with a clearer project story and figures gro
 
 - [x] Publish and verify the model-equality test-set result in the README.
 
-- [ ] Publish and verify the centered README opening.
+- [x] Publish and verify the centered README opening.
 
 ## Decisions
 
@@ -42,3 +42,5 @@ Refresh the public hackathon README with a clearer project story and figures gro
 The root and track READMEs, GitHub tree, recent history, and key result records were inspected. Created three source-backed SVGs and published them with the updated README. Verified the three SVG files, README contents, and 23 internal references, including section anchors and the architecture report.
 
 Published and verified the README with the team-reported test-set score and the separately documented public-split score.
+
+Published and verified the centered README opening on `main`. The existing copy and all main content were preserved.
