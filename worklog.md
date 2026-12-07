@@ -13,10 +13,11 @@ Refresh the public hackathon README with a clearer project story and figures gro
 - Add the user-supplied 0.20 model-equality test-set result to the README.
 
 - Match the centered AI-Bio-Hackathon README opening while keeping the main content left-aligned.
+- Follow the remote-sensing README order with motivation, problem and approach before detailed results. Reuse the existing result SVG paths and omit video media.
 
 ## Owners
 
-- Codex owns the README, figures, publication, and verification.
+- Codex owns the README, figures, publication, and verification for this repository.
 
 ## Unfinished work
 
@@ -27,6 +28,8 @@ Refresh the public hackathon README with a clearer project story and figures gro
 - [x] Publish and verify the model-equality test-set result in the README.
 
 - [x] Publish and verify the centered README opening.
+- [x] Refresh the README narrative, result figures, and reproduction steps.
+- [x] Validate the source references, result values, figure structure, and figure labels.
 
 ## Decisions
 
@@ -37,6 +40,8 @@ Refresh the public hackathon README with a clearer project story and figures gro
 
 - Center the title, event details, and quick navigation using the same GitHub Markdown alignment as AI-Bio-Hackathon.
 
+- Add one cross-track architecture diagram. Use the three existing assets to show experiment progress, prediction groups, and the unlearning pipeline with checkpoint verification. Use source-labelled badges and captions to preserve context.
+
 ## State
 
 The root and track READMEs, GitHub tree, recent history, and key result records were inspected. Created three source-backed SVGs and published them with the updated README. Verified the three SVG files, README contents, and 23 internal references, including section anchors and the architecture report.
@@ -44,3 +49,5 @@ The root and track READMEs, GitHub tree, recent history, and key result records 
 Published and verified the README with the team-reported test-set score and the separately documented public-split score.
 
 Published and verified the centered README opening on `main`. The existing copy and all main content were preserved.
+
+The README refresh adds a cross-track architecture diagram, updates the three existing SVGs, and expands the reproduction steps. Checked 29 distinct repository links and anchors. Compared figure values with the track guides, submitted CSV, receipt, and checkpoint replay. Checked accessible SVG labels and card bounds.

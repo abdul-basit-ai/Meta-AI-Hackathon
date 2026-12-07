@@ -5,61 +5,70 @@
 **Three AI security experiments in 24 hours**  
 Team **J’ai Deux Passion** · 21–22 November 2026
 
-</div>
+[![Watermark localisation, 102 development holdout images](https://img.shields.io/badge/watermarks-102%20holdout%20images-257de0?style=flat-square)](#watermark-localisation)
+[![Model equality, 33 endpoints](https://img.shields.io/badge/model%20equality-33%20endpoints-7661c8?style=flat-square)](#model-equality)
+[![Machine unlearning, 3,500 forget images](https://img.shields.io/badge/unlearning-3%2C500%20forget%20images-00a88f?style=flat-square)](#machine-unlearning)
 
-Where in a photo is a hidden watermark? Which language-model endpoints appear to run the same model? Can a classifier behave as though it never saw a particular set of images? We took on all three challenges in Paris. This repository brings together our approaches, results, and ways to reproduce them.
-
-<div align="center">
-
-[Watermark localisation](#watermark-localisation) · [Model equality](#model-equality) · [Machine unlearning](#machine-unlearning) · [Reproduce the work](#reproduce-the-work)
+[Architecture](#experiment-architecture) · [Results](#results-at-a-glance) · [Watermark localisation](#watermark-localisation) · [Model equality](#model-equality) · [Machine unlearning](#machine-unlearning) · [Reproduce](#reproduce-the-work)
 
 </div>
 
-## At a glance
+**The problem.** A hidden watermark can cover a small part of an image. Two API endpoints can return different text while serving the same language model. A classifier can retain the influence of images that should be removed from its training set. Each challenge asks us to infer something the system does not show directly. [Event programme](https://luma.com/iwlbokns) · [Organiser task materials](https://huggingface.co/datasets/SprintML/hackathon)
 
-| Challenge | What we built | Recorded result |
+**Why it matters.** A watermark mask can help locate a marked edit in a larger photo. Comparing responses can reveal likely shared models behind API aliases. Unlearning tests whether a model can approximate the behavior of retraining after data removal. [Unlearning background](https://arxiv.org/abs/2302.09880)
+
+**Our approach.** Train a separate mask predictor for each watermark method, group language-model endpoints by patterns across repeated replies, and refit the vision transformer's classifier with targets derived from clean and occluded views.
+
+## Experiment architecture
+
+![Three rows trace the watermark photo to a mask, saved API replies to predicted family and model IDs, and a vision transformer plus forget images to an updated checkpoint.](docs/figures/experiment-architecture.svg)
+
+**Fig. 1.** Each track starts from a different kind of evidence. The outputs are a mask, an endpoint label CSV, and a model checkpoint. [Watermark selection](watermark_localisation/scripts/step4_tune_and_predict.py) · [Endpoint clustering](model_equality/RESULTS/report.md) · [Classifier refit](unlearning/adaptive.py)
+
+## Results at a glance
+
+| Challenge | Result | Evaluation |
 | --- | --- | --- |
-| [Watermark localisation](#watermark-localisation) | A segmentation system that picks a separate model for each watermark method | **0.619 mean IoU** on our 102-image development holdout |
-| [Model equality](#model-equality) | An offline scorer that groups endpoints by patterns in their replies | **0.20** on the test set (team-reported). The submitted CSV covers **33 endpoints**. |
-| [Machine unlearning](#machine-unlearning) | An adaptive classifier refit for a ViT-B/16 with 3,500 images to forget | **0.1766** on the public split for submission **3905** |
+| [Watermark localisation](#watermark-localisation) | **0.6190 mean IoU** | 102-image development holdout used for candidate selection |
+| [Model equality](#model-equality) | **0.20** test-set score (team-reported), **0.05** public-split score | The [archived receipt](model_equality/RESULTS/submission_attempt.json) records the public score |
+| [Machine unlearning](#machine-unlearning) | **0.1766** public-split score | Submission [3905](unlearning/docs/verification_3905.json) |
 
 ## Watermark localisation
 
-The challenge supplied a photo, its watermark method, and the embedded message. We had to mark which parts of the photo contained the watermark on a **128 × 128 grid**. We chose a dense decoder for **Pixel Seal**, an ensemble for **TrustMark**, and a pixel classifier for **StegaStamp**. [Track guide](watermark_localisation/README.md)
+Each 512 × 512 photo came with the watermark method and its embedded message. The output was a **128 × 128 mask**. We used the known message to train dense decoders to read bits in marked regions and suppress that signal elsewhere. The final Pixel Seal model was `dense9`, TrustMark used a three-decoder ensemble, and StegaStamp used a U-Net that learned from raw pixels and high-pass detail. [Task and method guide](watermark_localisation/README.md#the-task) · [Final model choices](watermark_localisation/README.md#per-method-what-works)
 
-![Watermark development holdout mean IoU rises from approximately 0.30 for the average-mask baseline to 0.619 for the final candidate mix.](docs/figures/watermark-holdout.svg)
+![Bar chart of six watermark runs on the development holdout, from about 0.30 mean IoU for the average-mask baseline to 0.6190 for the final candidate mix.](docs/figures/watermark-holdout.svg)
 
-**Selected development runs.** We held back 34 images per watermark method from fitting and used them to choose the final candidates. An earlier submission scored **0.5122** on the public split. [Experiment log and holdout design](watermark_localisation/README.md#results)
+**Fig. 2.** Mean intersection over union (IoU) measures mask overlap. The chart follows selected runs on 34 images per watermark method. Those images were held out of training and used to choose candidates. A separate public result of **0.5122** came from an earlier submission, #3275. [Experiment log](watermark_localisation/README.md#results) · [Holdout design](watermark_localisation/README.md#how-we-validate-folds-and-holdout)
 
 ## Model equality
 
-We compared saved replies to the same **five prompts**. Character bigrams gave us a way to measure how similarly endpoints answered. We grouped endpoints into candidate families, then looked for likely instances of the same model within each family. [Method report](model_equality/RESULTS/report.md)
+Each endpoint contributed 10 replies to each of five shared prompts. We used a signed MMD² score on character bigrams to compare their reply patterns. K-means grouped the 33 endpoints into five candidate families using their pairwise score profiles. Within each family, complete-linkage clustering with a frozen cutoff produced the candidate model groups. [Frozen response data](model_equality/DATA/README.md) · [Method report](model_equality/RESULTS/report.md)
 
-![The five predicted families contain 22, 6, 3, 1, and 1 endpoints. Family B contains three predicted model groups, and each other family contains one.](docs/figures/model-equality-groups.svg)
+![Dot chart of 33 endpoints grouped into five predicted families. Families A through E have 22, 6, 3, 1, and 1 endpoints. Within B, model groups B1, B2, and B3 have sizes 1, 4, and 1.](docs/figures/model-equality-groups.svg)
 
-**What the submitted CSV predicted.** The 33 endpoints were assigned to five families and seven model groups. The labelled references came from one family and yielded **0.721 MCC** on **36 model-identity pairs**. The team reports **0.20** on the test set. The archived submission receipt records **0.05** on the public split. [Submitted predictions](model_equality/RESULTS/final_predictions.csv) · [Reference validation](model_equality/METHOD/results/bigram/validation.json) · [Public receipt](model_equality/RESULTS/submission_attempt.json)
+**Fig. 3.** The submitted CSV assigns 33 endpoints to seven model groups within five families. Family A alone contains 22 endpoints. K-means was configured for five families. The labelled references came from one family and evaluate model identity only. On 36 reference endpoint pairs, the bigram method achieved **0.721 Matthews correlation coefficient (MCC)**. [Submitted predictions](model_equality/RESULTS/final_predictions.csv) · [Reference validation](model_equality/METHOD/results/bigram/validation.json)
 
 ## Machine unlearning
 
-The goal was to bring a 100-class vision transformer closer to a reference model trained without **3,500 designated images**, while preserving classification quality. We refit the classifier using image-specific teacher targets built from clean and partially occluded views. [Track guide](unlearning/README.md)
+The task was to approximate a reference ViT-B/16 trained without **3,500 designated images** while preserving classification quality across 100 classes. We used clean, saliency-masked, and randomly masked views of the forget images to estimate how much the targeted occlusion changed the teacher's predictions. The estimate set an image-specific weight for mixing the clean and saliency-masked predictions. We used those targets to refit the classifier. [Training entry point](unlearning/adaptive.py) · [Architecture and controls report (PDF)](unlearning/docs/architecture_3905.pdf)
 
-![CPU patch recovery and a fresh A100 rerun both reproduced the published SHA-256 digest for unlearning checkpoint 3905.](docs/figures/unlearning-verification.svg)
+![Unlearning pipeline showing clean, targeted, and random masking views, adaptive targets, and classifier refitting. CPU patch recovery and the A100 rerun both produced the recorded checkpoint 3905 hash.](docs/figures/unlearning-verification.svg)
 
-**Checkpoint 3905.** CPU recovery and the A100 rerun produced the same SHA-256 digest. The reference replay matched all top-1 predictions across five views of the 3,500 images. [Verification record](unlearning/docs/verification_3905.json) · [Architecture and controls report (PDF)](unlearning/docs/architecture_3905.pdf)
+**Fig. 4.** The CPU patch and A100 rerun reproduced the SHA-256 digest of the scored checkpoint. The archived replay also recorded zero top-1 changes and zero logit error across five views of all 3,500 images. The replay compares versions of checkpoint 3905. [Verification record](unlearning/docs/verification_3905.json) · [Track guide](unlearning/README.md)
 
 ## Reproduce the work
 
-| Track | Where to start |
+| Track | Inputs and entry point |
 | --- | --- |
-| Watermark localisation | Follow the [training and selection guide](watermark_localisation/README.md#running-it-on-jureca) with the organiser dataset and starter kit. |
-| Model equality | Run the [offline predictor](model_equality/README.md#reproduce-predictions-offline) with Python 3.10+ and NumPy. It uses the committed response snapshot and writes predictions to a fresh output directory. |
-| Machine unlearning | Use the [CPU recovery steps](unlearning/README.md#recover-the-exact-scored-weights-on-cpu) to restore the scored checkpoint. The same guide documents an [A100 training rerun](unlearning/README.md#reproduce-training-on-jureca). |
+| Watermark localisation | Get the organiser's dataset and starter kit. Follow the [JURECA guide](watermark_localisation/README.md#running-it-on-jureca) to generate synthetic training data, train the candidates, and run selection. See the [final training and selection job](watermark_localisation/slurm/chain_final.sh) for the recorded configuration. [Organiser task dataset](https://huggingface.co/datasets/SprintML/Hackathon_Watermark_Localisation_Task) |
+| Model equality | Use Python 3.10+ and NumPy with the committed response snapshot. The [offline predictor](model_equality/README.md#reproduce-predictions-offline) writes a CSV for comparison with the [submitted predictions](model_equality/RESULTS/final_predictions.csv). |
+| Machine unlearning | Use the official `model.pt`, Python 3.11+, and the Zstandard CLI for [CPU checkpoint recovery](unlearning/README.md#recover-the-exact-scored-weights-on-cpu). To refit on an A100, follow the [JURECA training guide](unlearning/README.md#reproduce-training-on-jureca) with `forget_images.npz` and the committed CPU readout. [Organiser dataset](https://huggingface.co/datasets/SprintML/unlearning) |
 
-To replay model equality from the repository root:
+Run the offline model-equality replay from the repository root. Choose a fresh directory under `RESULTS/` on each run.
 
 ```sh
 cd model_equality
+python -m pip install "numpy>=1.24"
 python -B RESULTS/run.py --output-dir RESULTS/reproduced
 ```
-
-[Event programme](https://luma.com/iwlbokns) · [Organiser task materials](https://huggingface.co/datasets/SprintML/hackathon) · [Unlearning dataset](https://huggingface.co/datasets/SprintML/unlearning) · [Unlearning background paper](https://arxiv.org/abs/2302.09880)

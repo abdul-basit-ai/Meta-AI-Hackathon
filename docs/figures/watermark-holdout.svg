@@ -1,34 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="448" viewBox="0 0 760 448" role="img" aria-labelledby="title description" font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
-  <title id="title">Watermark localisation on the development holdout</title>
-  <desc id="description">Mean IoU across selected developments. Average mask: ≈0.30. Frozen decoder head: 0.4454. StegaStamp box search: 0.4969. StegaStamp PixNet: 0.5012. Dense decoder ensembles: 0.5483. Final candidate mix: 0.6190.</desc>
-  <rect x="1" y="1" width="758" height="446" rx="18" fill="#F5F8FC" stroke="#D7E1EC"/>
-  <text x="30" y="46" fill="#14233A" font-size="26" font-weight="730" text-anchor="start">Watermark localisation on the development holdout</text>
-  <text x="30" y="75" fill="#43536B" font-size="17" font-weight="500" text-anchor="start">102 images · 34 per watermark method · used for candidate selection</text>
-  <path d="M 258 100 L 258 373" fill="none" stroke="#D7E1EC" stroke-width="1"/>
-  <text x="258" y="397" fill="#43536B" font-size="15" font-weight="500" text-anchor="middle">0.0</text>
-  <path d="M 369.42857142857144 100 L 369.42857142857144 373" fill="none" stroke="#D7E1EC" stroke-width="1"/>
-  <text x="369.42857142857144" y="397" fill="#43536B" font-size="15" font-weight="500" text-anchor="middle">0.2</text>
-  <path d="M 480.8571428571429 100 L 480.8571428571429 373" fill="none" stroke="#D7E1EC" stroke-width="1"/>
-  <text x="480.8571428571429" y="397" fill="#43536B" font-size="15" font-weight="500" text-anchor="middle">0.4</text>
-  <path d="M 592.2857142857143 100 L 592.2857142857143 373" fill="none" stroke="#D7E1EC" stroke-width="1"/>
-  <text x="592.2857142857143" y="397" fill="#43536B" font-size="15" font-weight="500" text-anchor="middle">0.6</text>
-  <text x="30" y="132" fill="#14233A" font-size="17" font-weight="500" text-anchor="start">Average mask</text>
-  <rect x="258" y="114" width="167.14285714285717" height="23" rx="5" fill="#85BFC4" stroke="none"/>
-  <text x="437.14285714285717" y="132" fill="#14233A" font-size="17" font-weight="550" text-anchor="start">≈0.30</text>
-  <text x="30" y="176" fill="#14233A" font-size="17" font-weight="500" text-anchor="start">Frozen decoder head</text>
-  <rect x="258" y="158" width="248.1514285714286" height="23" rx="5" fill="#85BFC4" stroke="none"/>
-  <text x="518.1514285714286" y="176" fill="#14233A" font-size="17" font-weight="550" text-anchor="start">0.4454</text>
-  <text x="30" y="220" fill="#14233A" font-size="17" font-weight="500" text-anchor="start">StegaStamp box search</text>
-  <rect x="258" y="202" width="276.8442857142858" height="23" rx="5" fill="#85BFC4" stroke="none"/>
-  <text x="546.8442857142858" y="220" fill="#14233A" font-size="17" font-weight="550" text-anchor="start">0.4969</text>
-  <text x="30" y="264" fill="#14233A" font-size="17" font-weight="500" text-anchor="start">StegaStamp PixNet</text>
-  <rect x="258" y="246" width="279.24" height="23" rx="5" fill="#85BFC4" stroke="none"/>
-  <text x="549.24" y="264" fill="#14233A" font-size="17" font-weight="550" text-anchor="start">0.5012</text>
-  <text x="30" y="308" fill="#14233A" font-size="17" font-weight="500" text-anchor="start">Dense decoder ensembles</text>
-  <rect x="258" y="290" width="305.4814285714286" height="23" rx="5" fill="#85BFC4" stroke="none"/>
-  <text x="575.4814285714285" y="308" fill="#14233A" font-size="17" font-weight="550" text-anchor="start">0.5483</text>
-  <text x="30" y="352" fill="#14233A" font-size="17" font-weight="690" text-anchor="start">Final candidate mix</text>
-  <rect x="258" y="334" width="344.87142857142857" height="23" rx="5" fill="#087E86" stroke="none"/>
-  <text x="614.8714285714286" y="352" fill="#14233A" font-size="17" font-weight="720" text-anchor="start">0.6190</text>
-  <text x="30" y="424" fill="#43536B" font-size="15" font-weight="500" text-anchor="start">Mean intersection over union (higher is better)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="424" viewBox="0 0 780 424" role="img" aria-labelledby="title description" font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <title id="title">Watermark localisation development holdout</title>
+  <desc id="description">Selected development runs. Average mask baseline approximately 0.30. Frozen decoder head 0.4454. StegaStamp box search 0.4969. Add StegaStamp PixNet 0.5012. Dense decoder ensembles 0.5483. Final candidate mix 0.6190. The holdout contained 102 images used for candidate selection.</desc>
+  <rect x="0.5" y="0.5" width="779" height="423" rx="16" fill="#FFFFFF" stroke="#D9E3F0"/>
+  <text x="32" y="43" fill="#172B4D" font-size="25" font-weight="750" text-anchor="start">Watermark localisation on the development holdout</text>
+  <text x="32" y="70" fill="#455775" font-size="16" font-weight="500" text-anchor="start">102 images · 34 per watermark method · used for candidate selection</text>
+  <line x1="270" y1="101" x2="270" y2="353" stroke="#D9E3F0" stroke-width="1"/>
+  <text x="270" y="375" fill="#455775" font-size="14" font-weight="500" text-anchor="middle">0.0</text>
+  <line x1="398" y1="101" x2="398" y2="353" stroke="#D9E3F0" stroke-width="1"/>
+  <text x="398" y="375" fill="#455775" font-size="14" font-weight="500" text-anchor="middle">0.2</text>
+  <line x1="526" y1="101" x2="526" y2="353" stroke="#D9E3F0" stroke-width="1"/>
+  <text x="526" y="375" fill="#455775" font-size="14" font-weight="500" text-anchor="middle">0.4</text>
+  <line x1="654" y1="101" x2="654" y2="353" stroke="#D9E3F0" stroke-width="1"/>
+  <text x="654" y="375" fill="#455775" font-size="14" font-weight="500" text-anchor="middle">0.6</text>
+  <line x1="718" y1="101" x2="718" y2="353" stroke="#D9E3F0" stroke-width="1"/>
+  <text x="718" y="375" fill="#455775" font-size="14" font-weight="500" text-anchor="middle">0.7</text>
+  <text x="32" y="130" fill="#172B4D" font-size="16" font-weight="500" text-anchor="start">Average mask baseline</text>
+  <rect x="270" y="114" width="192" height="23" rx="5" fill="#91B8E9" stroke="none"/>
+  <text x="473" y="131" fill="#172B4D" font-size="16" font-weight="650" text-anchor="start">≈0.30</text>
+  <text x="32" y="170" fill="#172B4D" font-size="16" font-weight="500" text-anchor="start">Frozen decoder head</text>
+  <rect x="270" y="154" width="285.06" height="23" rx="5" fill="#91B8E9" stroke="none"/>
+  <text x="566.06" y="171" fill="#172B4D" font-size="16" font-weight="650" text-anchor="start">0.4454</text>
+  <text x="32" y="210" fill="#172B4D" font-size="16" font-weight="500" text-anchor="start">StegaStamp box search</text>
+  <rect x="270" y="194" width="318.02" height="23" rx="5" fill="#91B8E9" stroke="none"/>
+  <text x="599.02" y="211" fill="#172B4D" font-size="16" font-weight="650" text-anchor="start">0.4969</text>
+  <text x="32" y="250" fill="#172B4D" font-size="16" font-weight="500" text-anchor="start">Add StegaStamp PixNet</text>
+  <rect x="270" y="234" width="320.77" height="23" rx="5" fill="#91B8E9" stroke="none"/>
+  <text x="601.77" y="251" fill="#172B4D" font-size="16" font-weight="650" text-anchor="start">0.5012</text>
+  <text x="32" y="290" fill="#172B4D" font-size="16" font-weight="500" text-anchor="start">Dense decoder ensembles</text>
+  <rect x="270" y="274" width="350.91" height="23" rx="5" fill="#91B8E9" stroke="none"/>
+  <text x="631.91" y="291" fill="#172B4D" font-size="16" font-weight="650" text-anchor="start">0.5483</text>
+  <text x="32" y="330" fill="#172B4D" font-size="16" font-weight="700" text-anchor="start">Final candidate mix</text>
+  <rect x="270" y="314" width="396.16" height="23" rx="5" fill="#257DE0" stroke="none"/>
+  <text x="677.16" y="331" fill="#172B4D" font-size="16" font-weight="750" text-anchor="start">0.6190</text>
+  <text x="494" y="407" fill="#455775" font-size="15" font-weight="650" text-anchor="middle">Mean intersection over union</text>
 </svg>

@@ -1,21 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="321" viewBox="0 0 760 321" role="img" aria-labelledby="title description" font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
-  <title id="title">Two paths to the same unlearning checkpoint</title>
-  <desc id="description">The CPU patch recovery and A100 rerun both reproduced the published SHA-256 digest for checkpoint 3905. Reference replay showed zero top-one prediction changes over five views of 3500 images.</desc>
-  <rect x="1" y="1" width="758" height="319" rx="18" fill="#F5F8FC" stroke="#D7E1EC"/>
-  <text x="30" y="46" fill="#14233A" font-size="26" font-weight="730" text-anchor="start">Two paths to the same unlearning checkpoint</text>
-  <text x="30" y="75" fill="#43536B" font-size="17" font-weight="500" text-anchor="start">Exact reproduction of the team’s scored submission</text>
-  <rect x="30" y="105" width="262" height="60" rx="10" fill="#FFFFFF" stroke="#D7E1EC"/>
-  <text x="47" y="130" fill="#14233A" font-size="18" font-weight="690" text-anchor="start">CPU recovery</text>
-  <text x="47" y="151" fill="#43536B" font-size="15" font-weight="500" text-anchor="start">Restore the published patch</text>
-  <rect x="30" y="183" width="262" height="60" rx="10" fill="#FFFFFF" stroke="#D7E1EC"/>
-  <text x="47" y="208" fill="#14233A" font-size="18" font-weight="690" text-anchor="start">A100 rerun</text>
-  <text x="47" y="229" fill="#43536B" font-size="15" font-weight="500" text-anchor="start">Refit the classifier</text>
-  <path d="M 292 135 H 337 V 174 H 389 M 292 213 H 337 V 174 M 380 165 L 389 174 L 380 183" fill="none" stroke="#6758B6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="401" y="123" width="329" height="103" rx="12" fill="#EFEAFB" stroke="#D8CDF1"/>
-  <text x="420" y="151" fill="#362576" font-size="22" font-weight="730" text-anchor="start">Checkpoint 3905</text>
-  <text x="420" y="179" fill="#362576" font-size="18" font-weight="620" text-anchor="start">Identical SHA-256 digest</text>
-  <text x="420" y="202" fill="#4D3D80" font-size="16" font-weight="500" text-anchor="start">cb6ecbdf2cc2…98dc068b</text>
-  <path d="M 30 267 L 730 267" fill="none" stroke="#D7E1EC" stroke-width="1"/>
-  <text x="30" y="294" fill="#362576" font-size="16" font-weight="690" text-anchor="start">Reference replay</text>
-  <text x="170" y="294" fill="#43536B" font-size="16" font-weight="500" text-anchor="start">0 top-1 changes across 3,500 images × 5 views</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="334" viewBox="0 0 780 334" role="img" aria-labelledby="title description" font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <title id="title">Adaptive unlearning and checkpoint verification</title>
+  <desc id="description">Clean, saliency-masked, and random-masked observations feed an image-specific teacher mixture and classifier refit. Both the CPU patch and A100 fit matched checkpoint 3905 SHA-256 cb6ecbdf2cc27d6485850483fb47176ee52255dbbb36a004a31c935c98dc068b. The archived reference replay had 0 top-1 changes and 0 logit error across 5 views of 3,500 images.</desc>
+  <rect x="0.5" y="0.5" width="779" height="333" rx="16" fill="#FFFFFF" stroke="#D9E3F0"/>
+  <text x="32" y="43" fill="#172B4D" font-size="25" font-weight="750" text-anchor="start">Adaptive unlearning and checkpoint verification</text>
+  <text x="32" y="70" fill="#455775" font-size="16" font-weight="500" text-anchor="start">Refit the classifier using cues from clean and occluded images</text>
+  <rect x="31" y="101" width="160" height="91" rx="11" fill="#EAF3FF" stroke="none"/>
+  <rect x="43" y="115" width="22" height="3" rx="1.5" fill="#257DE0" stroke="none"/>
+  <text x="43" y="139" fill="#172B4D" font-size="17" font-weight="720" text-anchor="start">Inputs</text>
+  <text x="43" y="161" fill="#455775" font-size="14" font-weight="500" text-anchor="start">Original ViT-B/16</text>
+  <text x="43" y="179" fill="#455775" font-size="14" font-weight="500" text-anchor="start">3,500 images</text>
+  <path d="M 197 146 H 211 m -4 -4 l 4 4 l -4 4" fill="none" stroke="#455775" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="217" y="101" width="160" height="91" rx="11" fill="#FFF1E8" stroke="none"/>
+  <rect x="229" y="115" width="22" height="3" rx="1.5" fill="#F47230" stroke="none"/>
+  <text x="229" y="139" fill="#172B4D" font-size="17" font-weight="720" text-anchor="start">Teacher views</text>
+  <text x="229" y="161" fill="#455775" font-size="14" font-weight="500" text-anchor="start">Clean views and</text>
+  <text x="229" y="179" fill="#455775" font-size="14" font-weight="500" text-anchor="start">two mask types</text>
+  <path d="M 383 146 H 397 m -4 -4 l 4 4 l -4 4" fill="none" stroke="#455775" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="403" y="101" width="160" height="91" rx="11" fill="#E6F7F3" stroke="none"/>
+  <rect x="415" y="115" width="22" height="3" rx="1.5" fill="#00A88F" stroke="none"/>
+  <text x="415" y="139" fill="#172B4D" font-size="17" font-weight="720" text-anchor="start">Teacher mix</text>
+  <text x="415" y="161" fill="#455775" font-size="14" font-weight="500" text-anchor="start">Adaptive targets</text>
+  <text x="415" y="179" fill="#455775" font-size="14" font-weight="500" text-anchor="start">per image</text>
+  <path d="M 569 146 H 583 m -4 -4 l 4 4 l -4 4" fill="none" stroke="#455775" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="589" y="101" width="160" height="91" rx="11" fill="#F1EEFB" stroke="none"/>
+  <rect x="601" y="115" width="22" height="3" rx="1.5" fill="#7661C8" stroke="none"/>
+  <text x="601" y="139" fill="#172B4D" font-size="17" font-weight="720" text-anchor="start">Refit head</text>
+  <text x="601" y="161" fill="#455775" font-size="14" font-weight="500" text-anchor="start">Train against the</text>
+  <text x="601" y="179" fill="#455775" font-size="14" font-weight="500" text-anchor="start">mixed targets</text>
+  <rect x="31" y="214" width="718" height="94" rx="11" fill="#F5F8FC" stroke="#D9E3F0"/>
+  <line x1="399" y1="228" x2="399" y2="294" stroke="#D9E3F0" stroke-width="1"/>
+  <text x="48" y="241" fill="#172B4D" font-size="17" font-weight="720" text-anchor="start">Scored checkpoint 3905</text>
+  <text x="48" y="264" fill="#455775" font-size="14" font-weight="500" text-anchor="start">CPU patch and A100 fit matched the SHA-256</text>
+  <text x="48" y="286" fill="#172B4D" font-size="14" font-weight="650" text-anchor="start">cb6ecbdf2cc2…98dc068b</text>
+  <text x="420" y="241" fill="#172B4D" font-size="17" font-weight="720" text-anchor="start">Archived checkpoint replay</text>
+  <text x="420" y="264" fill="#172B4D" font-size="14" font-weight="650" text-anchor="start">0 top-1 changes · 0 logit error</text>
+  <text x="420" y="286" fill="#455775" font-size="14" font-weight="500" text-anchor="start">5 views of 3,500 images</text>
 </svg>
