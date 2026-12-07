@@ -34,7 +34,7 @@ Refresh the public hackathon README with a clearer project story and figures gro
 - [x] Validate the source references, result values, figure structure, and figure labels.
 
 - [x] Generate and inspect the illustrated three-track overview.
-- [ ] Publish and verify the replacement figure and README formatting.
+- [x] Publish and verify the replacement figure and README formatting.
 
 ## Decisions
 
@@ -61,4 +61,4 @@ The README refresh adds a cross-track architecture diagram, updates the three ex
 
 - Combined review rendered the published SVGs with Cairo and inspected readability, spacing and labels. The README opening, image paths, repository links and single root worklog were checked again after publication.
 
-Generated and inspected the 1672 × 941 illustrated overview. Labels cover the correct mask dimensions, endpoint count, forget-image count, and methods. The diagram is labelled schematic, and the shortened caption has expandable method sources. Publication is underway.
+Generated and inspected the 1672 × 941 illustrated overview. Labels cover the correct mask dimensions, endpoint count, forget-image count, and methods. The diagram is labelled schematic, and the shortened caption has expandable method sources. Published and verified on main. The new image blob, full-resolution embedding, shortened caption, method-source links, and other README paths passed read-back checks.
