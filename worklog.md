@@ -51,3 +51,5 @@ Published and verified the README with the team-reported test-set score and the 
 Published and verified the centered README opening on `main`. The existing copy and all main content were preserved.
 
 The README refresh adds a cross-track architecture diagram, updates the three existing SVGs, and expands the reproduction steps. Checked 29 distinct repository links and anchors. Compared figure values with the track guides, submitted CSV, receipt, and checkpoint replay. Checked accessible SVG labels and card bounds.
+
+- Combined review rendered the published SVGs with Cairo and inspected readability, spacing and labels. The README opening, image paths, repository links and single root worklog were checked again after publication.
