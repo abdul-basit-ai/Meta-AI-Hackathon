@@ -12,6 +12,8 @@ Refresh the public hackathon README with a clearer project story and figures gro
 
 - Add the user-supplied 0.20 model-equality test-set result to the README.
 
+- Match the centered AI-Bio-Hackathon README opening while keeping the main content left-aligned.
+
 ## Owners
 
 - Codex owns the README, figures, publication, and verification.
@@ -24,12 +26,16 @@ Refresh the public hackathon README with a clearer project story and figures gro
 
 - [x] Publish and verify the model-equality test-set result in the README.
 
+- [ ] Publish and verify the centered README opening.
+
 ## Decisions
 
 - The repository contains result records and a technical PDF, with no tracked standalone images or videos. Create compact figures from the recorded evidence and link the existing PDF from the unlearning section.
 - Keep internal holdout scores, public contest scores, and checkpoint verification distinct so the visuals do not imply comparable scores across tracks.
 
 - Label 0.20 as team-reported because the repository receipt covers the public split, whose recorded score is 0.05. Keep the receipt and its score in the detailed results.
+
+- Center the title, event details, and quick navigation using the same GitHub Markdown alignment as AI-Bio-Hackathon.
 
 ## State
 
