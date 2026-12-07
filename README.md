@@ -21,9 +21,20 @@ Team **J’ai Deux Passion** · 21–22 November 2026
 
 ## Experiment architecture
 
-![Three rows trace the watermark photo to a mask, saved API replies to predicted family and model IDs, and a vision transformer plus forget images to an updated checkpoint.](docs/figures/experiment-architecture.svg)
+<p align="center">
+  <img src="docs/figures/experiment-overview.png" width="1200" alt="Illustrated overview of three AI security experiments: a photo and hidden message become a watermark mask, replies from 33 endpoints are compared and clustered into predicted identities, and clean and occluded views of 3,500 forget images guide a classifier refit.">
+</p>
 
-**Fig. 1.** Each track starts from a different kind of evidence. The outputs are a mask, an endpoint label CSV, and a model checkpoint. [Watermark selection](watermark_localisation/scripts/step4_tune_and_predict.py) · [Endpoint clustering](model_equality/RESULTS/report.md) · [Classifier refit](unlearning/adaptive.py)
+<p align="center"><sub><b>Fig. 1.</b> Three experiments, from input evidence to the submitted artifact. The illustrations are schematic.</sub></p>
+
+<details>
+<summary>Methods behind the figure</summary>
+
+- [Watermark predictors and candidate selection](watermark_localisation/scripts/step4_tune_and_predict.py)
+- [Endpoint comparison and clustering](model_equality/RESULTS/report.md)
+- [Teacher targets and classifier refitting](unlearning/adaptive.py)
+
+</details>
 
 ## Results at a glance
 
