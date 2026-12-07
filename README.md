@@ -1,11 +1,19 @@
+<div align="center">
+
 # European AI Championship · Paris 2026
 
 **Three AI security experiments in 24 hours**  
 Team **J’ai Deux Passion** · 21–22 November 2026
 
+</div>
+
 Where in a photo is a hidden watermark? Which language-model endpoints appear to run the same model? Can a classifier behave as though it never saw a particular set of images? We took on all three challenges in Paris. This repository brings together our approaches, results, and ways to reproduce them.
 
+<div align="center">
+
 [Watermark localisation](#watermark-localisation) · [Model equality](#model-equality) · [Machine unlearning](#machine-unlearning) · [Reproduce the work](#reproduce-the-work)
+
+</div>
 
 ## At a glance
 
