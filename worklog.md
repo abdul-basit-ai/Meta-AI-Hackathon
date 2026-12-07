@@ -17,6 +17,8 @@ Refresh the public hackathon README with a clearer project story and figures gro
 
 - Redesign Figure 1 as an illustrated overview inspired by the supplied Mo slide 4 and simplify its presentation and caption.
 
+- Replace Figure 1's illustrated style with a simple, professional, minimal technical diagram.
+
 ## Owners
 
 - Codex owns the README, figures, publication, and verification for this repository.
@@ -36,6 +38,9 @@ Refresh the public hackathon README with a clearer project story and figures gro
 - [x] Generate and inspect the illustrated three-track overview.
 - [x] Publish and verify the replacement figure and README formatting.
 
+- [ ] Render and inspect the minimal vector overview.
+- [ ] Publish and verify the replacement figure and caption.
+
 ## Decisions
 
 - The repository contains result records and a technical PDF, with no tracked standalone images or videos. Create compact figures from the recorded evidence and link the existing PDF from the unlearning section.
@@ -48,6 +53,8 @@ Refresh the public hackathon README with a clearer project story and figures gro
 - Add one cross-track architecture diagram. Use the three existing assets to show experiment progress, prediction groups, and the unlearning pipeline with checkpoint verification. Use source-labelled badges and captions to preserve context.
 
 - Use spacious illustrated scenes for watermark localisation, endpoint identity, and classifier refitting. Keep the methods and key counts tied to the existing repository evidence, and label the overview as schematic.
+
+- Use three open columns, restrained blue accents, thin rules, consistent sans-serif typography, and small technical symbols. Replace the README's raster illustration with a scalable SVG.
 
 ## State
 
